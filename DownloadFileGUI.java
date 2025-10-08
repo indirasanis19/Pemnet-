@@ -110,8 +110,19 @@ public class DownloadFileGUI extends JFrame {
             if (fileURL.isEmpty() || saveFile.isEmpty()) {
                 statusLabel.setText("URL atau nama file tidak boleh kosong!");
             } else {
-                statusLabel.setText("Sedang mengunduh...");
-                startDownload(fileURL, saveFile);
+                JFileChooser fileChooser = new JFileChooser();
+                fileChooser.setSelectedFile(new File(saveFile)); 
+                int userChoice = fileChooser.showSaveDialog(this);
+
+                if (userChoice == JFileChooser.APPROVE_OPTION){
+                    File selectedFile = fileChooser.getSelectedFile();
+                    String savePath = selectedFile.getAbsolutePath();
+
+                    statusLabel.setText("Sedang mengunduh ke " + savePath);
+                    startDownload(fileURL, savePath);
+                } else {
+                    statusLabel.setText("Download dibatalkan oleh pengguna.");
+                } 
             }
         });
     }
