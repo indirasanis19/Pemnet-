@@ -22,7 +22,6 @@ public class DownloadFileGUI extends JFrame {
         Color textColor = new Color(33, 37, 41);
         Font font = new Font("Segoe UI", Font.PLAIN, 14);
 
-        // Panel utama
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(bgColor);
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -31,7 +30,6 @@ public class DownloadFileGUI extends JFrame {
         gbc.insets = new Insets(8, 8, 8, 8);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Judul aplikasi
         JLabel titleLabel = new JLabel("File Downloader");
         titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 30));
         titleLabel.setForeground(primary);
@@ -86,6 +84,7 @@ public class DownloadFileGUI extends JFrame {
                 BorderFactory.createLineBorder(primary.darker(), 1, true),
                 BorderFactory.createEmptyBorder(10, 20, 10, 20)));
         panel.add(downloadButton, gbc);
+
         gbc.gridy++;
         progressBar = new JProgressBar(0, 100);
         progressBar.setPreferredSize(new Dimension(500, 25));
@@ -103,6 +102,29 @@ public class DownloadFileGUI extends JFrame {
 
         add(panel);
 
+        urlField.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                updatePlaceholder();
+            }
+
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                updatePlaceholder();
+            }
+
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                updatePlaceholder();
+            }
+
+            private void updatePlaceholder() {
+                String urlText = urlField.getText().trim();
+                if (urlText.isEmpty())
+                    return;
+
+                String filename = guessFileName(urlText);
+                saveField.setText(filename);
+            }
+        });
+
         downloadButton.addActionListener(e -> {
             String fileURL = urlField.getText();
             String saveFile = saveField.getText();
@@ -114,6 +136,23 @@ public class DownloadFileGUI extends JFrame {
                 startDownload(fileURL, saveFile);
             }
         });
+    }
+
+    private String guessFileName(String urlText) {
+        String lower = urlText.toLowerCase();
+        if (lower.endsWith(".mp3"))
+            return ".mp3";
+        if (lower.endsWith(".pdf"))
+            return ".pdf";
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg"))
+            return ".jpg";
+        if (lower.endsWith(".png"))
+            return ".png";
+        if (lower.endsWith(".zip"))
+            return ".zip";
+        if (lower.endsWith(".mp4"))
+            return ".mp4";
+        return "file_download";
     }
 
     private void startDownload(String fileURL, String saveFile) {
