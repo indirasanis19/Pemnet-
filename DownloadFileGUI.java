@@ -11,20 +11,29 @@ public class DownloadFileGUI extends JFrame {
     private JButton downloadButton;
     private JProgressBar progressBar;
     private JLabel statusLabel;
+    private Image backgroundImage;
 
     public DownloadFileGUI() {
         setTitle("JetDownloader");
         setSize(600, 300);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        Color bgColor = new Color(245, 247, 250);
+
+        backgroundImage = new ImageIcon("D:\\Pemrograman Internet\\Pemnet-\\img.png").getImage();
+
         Color primary = new Color(51, 153, 255);
-        Color textColor = new Color(33, 37, 41);
+        Color textColor = new Color(245, 247, 250);
         Font font = new Font("Segoe UI", Font.PLAIN, 14);
 
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBackground(bgColor);
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel panel = new JPanel(new GridBagLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                if (backgroundImage != null) {
+                    g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+                }
+            }
+        };
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(8, 8, 8, 8);
@@ -96,7 +105,7 @@ public class DownloadFileGUI extends JFrame {
         gbc.gridy++;
         statusLabel = new JLabel("Masukkan URL dan nama file, lalu klik Download.");
         statusLabel.setFont(new Font("Segoe UI Italic", Font.PLAIN, 13));
-        statusLabel.setForeground(Color.GRAY);
+        statusLabel.setForeground(Color.WHITE);
         statusLabel.setHorizontalAlignment(SwingConstants.CENTER);
         panel.add(statusLabel, gbc);
 
